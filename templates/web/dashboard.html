@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — ONAF{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div style="padding:0 .5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1rem">
+            <div style="font-weight:700;color:#fff">{{ user.phone }}</div>
+            <div class="badge badge-green" style="margin-top:.3rem;text-transform:capitalize">{{ user.role }}</div>
+        </div>
+        <ul class="sidebar-menu">
+            <div class="sidebar-section">Commerce</div>
+            <li><a href="{% url 'dashboard' %}" class="active"><span class="icon">🏠</span> Overview</a></li>
+            <li><a href="{% url 'product_catalog' %}"><span class="icon">🛒</span> Marketplace</a></li>
+            <li><a href="{% url 'my_orders' %}"><span class="icon">📦</span> My Orders</a></li>
+            {% if user.role == 'FARMER' %}
+            <div class="sidebar-section">Farmer Tools</div>
+            <li><a href="{% url 'farmer_products' %}"><span class="icon">🌾</span> My Products</a></li>
+            <li><a href="{% url 'add_product' %}"><span class="icon">➕</span> Add Yield</a></li>
+            {% endif %}
+            <div class="sidebar-section">Services</div>
+            <li><a href="{% url 'schemes_list' %}"><span class="icon">🏛️</span> Gov Schemes</a></li>
+            <li><a href="/api/schema/swagger-ui/"><span class="icon">📡</span> API Docs</a></li>
+            <div class="sidebar-section">Account</div>
+            <li><a href="{% url 'logout' %}"><span class="icon">🚪</span> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">Welcome back 👋</div>
+                <div style="color:#64748b;font-size:.9rem">Here's a summary of your ONAF activity.</div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Orders</div>
+                <div class="stat-value">{{ total_orders }}</div>
+                <div class="stat-sub">All time</div>
+            </div>
+            {% if user.role == 'FARMER' %}
+            <div class="stat-card">
+                <div class="stat-label">Active Listings</div>
+                <div class="stat-value">{{ total_products }}</div>
+                <div class="stat-sub">Products listed</div>
+            </div>
+            {% endif %}
+            <div class="stat-card">
+                <div class="stat-label">Role</div>
+                <div class="stat-value" style="font-size:1.2rem;text-transform:capitalize">{{ user.role }}</div>
+                <div class="stat-sub">Account type</div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                <h3 style="font-weight:700">Recent Orders</h3>
+                <a href="{% url 'my_orders' %}" class="btn btn-outline"
+                    style="font-size:.8rem;padding:.35rem .8rem">View All</a>
+            </div>
+            {% if recent_orders %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td><code style="font-size:.8rem">{{ order.id|truncatechars:12 }}</code></td>
+                            <td><strong>₹{{ order.total_amount }}</strong></td>
+                            <td>
+                                <span
+                                    class="badge {% if order.status == 'DELIVERED' %}badge-green{% elif order.status == 'CONFIRMED' %}badge-blue{% elif order.status == 'PENDING' %}badge-yellow{% else %}badge-red{% endif %}">
+                                    {{ order.status }}
+                                </span>
+                            </td>
+                            <td>{{ order.created_at|date:"d M, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="color:#64748b;text-align:center;padding:2rem">No orders yet. <a href="{% url 'product_catalog' %}"
+                    style="color:#2E7D32">Browse the marketplace →</a></p>
+            {% endif %}
+        </div>
+    </main>
+
+</div>
+{% endblock %}

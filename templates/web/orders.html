@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}My Orders — AgriONDC{% endblock %}
+{% block content %}
+<div class="section">
+    <div class="page-header">
+        <div>
+            <div class="page-title">📦 My Orders</div>
+            <div style="color:#64748b;font-size:.9rem">Track all your purchases</div>
+        </div>
+        <a href="{% url 'product_catalog' %}" class="btn btn-primary">+ Place New Order</a>
+    </div>
+
+    {% if orders %}
+    <div class="card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><code style="font-size:.8rem">{{ order.id }}</code></td>
+                        <td>{{ order.items.count }} item(s)</td>
+                        <td><strong>₹{{ order.total_amount }}</strong></td>
+                        <td>
+                            <span
+                                class="badge {% if order.status == 'DELIVERED' %}badge-green{% elif order.status == 'CONFIRMED' %}badge-blue{% elif order.status == 'PENDING' %}badge-yellow{% else %}badge-red{% endif %}">
+                                {{ order.status }}
+                            </span>
+                        </td>
+                        <td>{{ order.created_at|date:"d M Y, H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem;color:#64748b">
+        <div style="font-size:3rem;margin-bottom:1rem">📦</div>
+        <h3>No orders yet.</h3>
+        <p style="margin-top:.5rem"><a href="{% url 'product_catalog' %}" class="btn btn-primary"
+                style="margin-top:1rem">Browse Marketplace →</a></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}ONAF — Open Network for Agriculture and Farming{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <h1>The Open Network for<br>Agriculture and Farming</h1>
+  <p>Connecting 100M+ farmers directly to buyers, retailers, and government schemes through an interoperable,
+    open-protocol digital marketplace. <strong>ONAF — Open Network for Agriculture and Farming.</strong></p>
+  <div class="hero-actions">
+    <a href="{% url 'register' %}" class="btn btn-accent" style="font-size:1rem;padding:.8rem 2rem">Get Started Free
+      →</a>
+    <a href="{% url 'product_catalog' %}" class="btn"
+      style="background:rgba(255,255,255,.15);color:#fff;font-size:1rem;padding:.8rem 2rem">Browse Marketplace</a>
+  </div>
+</section>
+
+<!-- MODULES -->
+<div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon">🌾</div>
+    <h3>Farmer Module</h3>
+    <p>Farmers can list yields, track inventory, and access direct pricing — eliminating middlemen and increasing profit
+      margins by up to 30%.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🛒</div>
+    <h3>Buyer & Retail</h3>
+    <p>Search verified agri-produce from thousands of registered farmers. Seamless ordering with live stock visibility
+      and delivery tracking.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">💰</div>
+    <h3>Payment & Settlement</h3>
+    <p>Secure escrow-based payments via Razorpay with instant T+2 settlement directly to farmer bank accounts.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🏛️</div>
+    <h3>Government Schemes</h3>
+    <p>Instant eligibility checks for PM-Kisan, MSP schemes, and state subsidies — surfaced at the point of commerce,
+      automatically.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔗</div>
+    <h3>ONDC Interoperability</h3>
+    <p>Built on Beckn protocol. Our BPP/BAP layer allows any network participant to discover and transact across the
+      entire open agri-commerce ecosystem.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🚀</div>
+    <h3>Innovation Hub</h3>
+    <p>An open marketplace for AgTech startups to publish tools, APIs, and services reaching engaged farming communities
+      at scale.</p>
+  </div>
+</div>
+
+<!-- STATS SECTION -->
+<div
+  style="background:linear-gradient(135deg,#1B5E20,#2E7D32);padding:3rem 2rem;text-align:center;color:#fff;margin:2rem 0;">
+  <div
+    style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2rem;">
+    <div>
+      <div style="font-size:2.5rem;font-weight:800;">100M+</div>
+      <div style="opacity:.8;font-size:.9rem;margin-top:.3rem;">Smallholder Farmers</div>
+    </div>
+    <div>
+      <div style="font-size:2.5rem;font-weight:800;">₹14L Cr</div>
+      <div style="opacity:.8;font-size:.9rem;margin-top:.3rem;">Agri GDP Untapped</div>
+    </div>
+    <div>
+      <div style="font-size:2.5rem;font-weight:800;">30-50%</div>
+      <div style="opacity:.8;font-size:.9rem;margin-top:.3rem;">Middlemen Margin Eliminated</div>
+    </div>
+    <div>
+      <div style="font-size:2.5rem;font-weight:800;">Open</div>
+      <div style="opacity:.8;font-size:.9rem;margin-top:.3rem;">Source & Transparent</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="text-align:center;padding:3rem 2rem">
+  <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:1rem">Ready to transform agriculture?</h2>
+  <p style="color:#64748b;max-width:500px;margin:0 auto 1.5rem">Join thousands of farmers and buyers already on the ONAF
+    platform.</p>
+  <a href="{% url 'register' %}" class="btn btn-primary" style="font-size:1rem;padding:.8rem 2rem">Create Free
+    Account</a>
+</div>
+
+{% endblock %}

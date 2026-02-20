@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}ONAF{% endblock %}</title>
+  <meta name="description" content="Open Network for Agriculture and Farming" />
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="{% url 'home' %}" class="navbar-brand">
+      <span class="leaf">🌿</span> ONAF
+    </a>
+    <div class="navbar-links">
+      {% with url_name=request.resolver_match.url_name %}
+      <a href="{% url 'home' %}" {% if url_name == 'home' %}class="active"{% endif %}>Home</a>
+      <a href="{% url 'product_catalog' %}" {% if 'product' in request.path %}class="active"{% endif %}>Marketplace</a>
+      <a href="{% url 'schemes_list' %}" {% if 'scheme' in request.path %}class="active"{% endif %}>Gov Schemes</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" {% if 'dashboard' in request.path %}class="active"{% endif %}>Dashboard</a>
+        <a href="{% url 'logout' %}" class="btn btn-outline" style="padding:.4rem 1rem">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary">Register</a>
+      {% endif %}
+      {% endwith %}
+    </div>
+  </nav>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+  <div style="max-width:900px;margin:.75rem auto;padding:0 1rem">
+    {% for msg in messages %}
+    <div class="alert {% if msg.tags == 'error' %}alert-error{% elif msg.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
+      {{ msg }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    <strong>ONAF</strong> — Open Network for Agriculture and Farming &bull; Built with 🌱 for India's Farmers &bull; 2025
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

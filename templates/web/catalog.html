@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Marketplace — AgriONDC{% endblock %}
+{% block content %}
+<div class="section">
+    <div class="page-header">
+        <div>
+            <div class="page-title">🌾 Marketplace</div>
+            <div style="color:#64748b;font-size:.9rem">Fresh produce directly from verified farmers</div>
+        </div>
+        <form method="get" style="display:flex;gap:.5rem;align-items:center">
+            <input type="text" name="search" value="{{ request.GET.search }}" class="form-control"
+                placeholder="Search products..." style="width:240px" />
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-img">
+                {% if 'rice' in product.title|lower or 'wheat' in product.title|lower %}🌾
+                {% elif 'tomato' in product.title|lower or 'vegetable' in product.title|lower %}🍅
+                {% elif 'mango' in product.title|lower or 'fruit' in product.title|lower %}🥭
+                {% elif 'milk' in product.title|lower %}🥛
+                {% else %}🌱{% endif %}
+            </div>
+            <div class="product-body">
+                <div class="product-title">{{ product.title }}</div>
+                <div class="product-farmer">By {{ product.farmer.phone }}</div>
+                <div style="display:flex;align-items:baseline;gap:.3rem">
+                    <span class="product-price">₹{{ product.price_per_unit }}</span>
+                    <span class="product-unit">/ {{ product.unit }}</span>
+                </div>
+                <div style="font-size:.8rem;color:#64748b;margin-top:.3rem">Stock: {{ product.stock_available }} {{
+                    product.unit }}</div>
+                <div class="product-actions">
+                    {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'place_order' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ product.id }}" />
+                        <input type="number" name="quantity" class="form-control" value="1" min="0.1" step="0.1"
+                            style="width:70px;display:inline;padding:.35rem .5rem" />
+                        <button class="btn btn-primary" style="padding:.35rem .8rem;font-size:.8rem">Order</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline"
+                        style="font-size:.8rem;padding:.35rem .8rem">Login to Order</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem;color:#64748b">
+        <div style="font-size:3rem;margin-bottom:1rem">🌱</div>
+        <h3>No products found.</h3>
+        <p>{% if user.role == 'FARMER' %}<a href="{% url 'add_product' %}" class="btn btn-primary"
+                style="margin-top:1rem">Add Your First Yield</a>{% else %}Check back later as farmers list their
+            produce.{% endif %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

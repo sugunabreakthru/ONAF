@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Register — ONAF{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <div class="logo-text">🌿 ONAF</div>
+            <p style="color:#64748b;font-size:.9rem;margin-top:.3rem">Join the open agri-commerce network.</p>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" name="phone" id="phone" class="form-control" placeholder="+919876543210" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Min 8 characters"
+                    required />
+            </div>
+            <div class="form-group">
+                <label for="role">I am a...</label>
+                <select name="role" id="role" class="form-control form-select">
+                    <option value="BUYER">🛒 Buyer / Retailer</option>
+                    <option value="FARMER">🌾 Farmer / Seller</option>
+                </select>
+            </div>
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary"
+                style="width:100%;justify-content:center;margin-top:.5rem">Create Account →</button>
+        </form>
+        <p style="text-align:center;font-size:.875rem;margin-top:1.25rem;color:#64748b">
+            Already registered? <a href="{% url 'login' %}" style="color:#2E7D32;font-weight:600">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
